@@ -15,3 +15,10 @@ This repository contains the website at its root. Enable GitHub Pages with Setti
 
 ## Data and limitations
 PublicNode and rpc.sepolia.org provide read-only RPC fallback; Blockscout provides indexed holder counts, transfers and backup supply. Counts/history may lag or be unavailable. MetaMask handles all signing. The app never requests seed phrases, private keys or token allowances. The supplied Solidity source reproduces the contract written during the tutorial; it is not an independent bytecode audit. Live endpoints and actual MetaMask interactions require testing after hosting; this is an educational prototype, not production audited software.
+
+## V1.1 polish
+- Authorized sender address and account permission chooser, six-decimal ETH display, wrong-network status, local address-only QR (no external QR provider).
+- A submitted or uncertain transfer locks new sends in the browser; stored hash survives reload. Check receipt or, only when no hash was returned, manually resolve after checking wallet activity. This is not a cross-device or atomic multi-tab guarantee.
+- Transfer form resets only after a confirmed success. Top 10 indexed holders and share of supply; unlisted remainder calculated only from available supply. Wallet activity filters the latest indexed page, not lifetime history. Mint split is displayed only if the full indexed page reconciles to the counter.
+- Failed data reads retain last successful values marked stale, or display unavailable. Supply fallback uses the wallet provider on Sepolia or indexed metadata. Holder/history data remain dependent on Blockscout.
+- No contract, mascot, hosting or token supply changes. Live tests of V1.1 are still required.
