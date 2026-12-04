@@ -22,3 +22,7 @@ PublicNode and rpc.sepolia.org provide read-only RPC fallback; Blockscout provid
 - Transfer form resets only after a confirmed success. Top 10 indexed holders and share of supply; unlisted remainder calculated only from available supply. Wallet activity filters the latest indexed page, not lifetime history. Mint split is displayed only if the full indexed page reconciles to the counter.
 - Failed data reads retain last successful values marked stale, or display unavailable. Supply fallback uses the wallet provider on Sepolia or indexed metadata. Holder/history data remain dependent on Blockscout.
 - No contract, mascot, hosting or token supply changes. Live tests of V1.1 are still required.
+
+
+## V1.2 — Muni Arcade
+Free Coin Catch browser game and proposed NFT shop preview at `arcade.html`. Scores are local practice points, not MUNI. See `ARCADE.md` for the proposed ERC-721 contract and local test plan. No reward treasury funded, NFT contract deployed, or purchase enabled in this release.
