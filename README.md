@@ -26,3 +26,6 @@ PublicNode and rpc.sepolia.org provide read-only RPC fallback; Blockscout provid
 
 ## V1.2 — Muni Arcade
 Free Coin Catch browser game and proposed NFT shop preview at `arcade.html`. Scores are local practice points, not MUNI. See `ARCADE.md` for the proposed ERC-721 contract and local test plan. No reward treasury funded, NFT contract deployed, or purchase enabled in this release.
+
+### Reserved Genesis mascot
+Muni Genesis #0 is a one-of-one honorary NFT with a symbolic display price of 1,000,000 MUNI. It is not for sale or winnable. The draft contract embeds the original mascot bytes and mints it to itself with a permanent transfer lock. No changes to the deployed MUNI token. See ARCADE.md for validation steps; contract compilation and deployment remain pending.

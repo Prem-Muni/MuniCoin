@@ -8,6 +8,7 @@ Coin Catch is free to play. The score is practice points stored in browser local
 | Pixel Pass (0) | 25 | 250 |
 | Neon Orbit (1) | 75 | 100 |
 | Golden Joystick (2) | 150 | 25 |
+| Muni Genesis (#0; reserved edition 3) | 1,000,000 (symbolic, not for sale) | 1 |
 
 Prices, caps, and artwork are initial design choices and may be revised before deployment. The original ERC-20 token at 0x675b48375e4553BBe26EcF19549dE064697228f6 is unchanged. The separate ERC-721 draft uses on-chain SVG and JSON data URIs, fixed prices/caps, exact payment via SafeERC20, and a reentrancy guard. NFT minting does not mint MUNI. Payments go to an immutable treasury address selected before deployment. No new MUNI is created; no automatic reward claim exists.
 
@@ -23,3 +24,6 @@ Prices, caps, and artwork are initial design choices and may be revised before d
 Do not trust client-side score or localStorage as proof of play. Start with manual discretionary test MUNI awards from a separate funded wallet or design a verified capped reward mechanism with replay/abuse protection. No treasury transfer or reward funding is authorized or performed by this release.
 ## Checks
 This release is an educational prototype. Solidity draft is not yet compiled or audited; the live NFT purchase flow is not implemented. On-chain art is original geometric SVG; the existing mascot is provisional branding.
+
+## Reserved mascot: Muni Genesis #0
+The original site's mascot.webp is embedded directly in Genesis metadata as a WebP data URI. No external art hosting is required. The displayed 1,000,000 MUNI equals the full fixed token supply but is not a purchase price or a market valuation. The constructor mints #0 to the collectible contract itself. The _update override permanently rejects further movement (including burns), and buy(3) is explicitly rejected even if a player controls the entire MUNI supply. The three purchasable editions and their 375 combined limit are unchanged; maximum collection size is 376 including the honorary mascot. totalMinted counts paid mints; totalCollectionMinted includes Genesis. Before deployment, test ownerOf(0) equals the NFT contract, tokenURI(0) includes the original WebP image, totalCollectionMinted() equals 1 initially, buy(3) reverts regardless of allowance, and transferFrom/safeTransferFrom of token #0 revert. Confirm original paid mint behavior is unaffected. The contract is still an uncompiled draft; the mascot is not yet minted. Verify artwork rights before commercial use.
