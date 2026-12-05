@@ -29,3 +29,11 @@ Free Coin Catch browser game and proposed NFT shop preview at `arcade.html`. Sco
 
 ### Reserved Genesis mascot
 Muni Genesis #0 is a one-of-one honorary NFT with a symbolic display price of 1,000,000 MUNI. It is not for sale or winnable. The draft contract embeds the original mascot bytes and mints it to itself with a permanent transfer lock. No changes to the deployed MUNI token. See ARCADE.md for validation steps; contract compilation and deployment remain pending.
+
+
+## V1.3 — Four-page navigation
+- Home (index.html): purpose, about and Play / Earn / Collect overview.
+- Arcade (arcade.html): existing original artwork, NFT previews and Coin Catch game.
+- Token (token.html): existing live on-chain dashboard, wallet, ownership, transfers and tokenomics. app.js remains unchanged and loads only on Token. Legacy homepage fragment links redirect to their new destinations.
+- Roadmap (roadmap.html): completed milestones, in-progress collectible contract and future rewards / independent blockchain exploration.
+All pages share the same sticky navigation and selected-tab state on desktop and mobile. No new blockchain writes, contracts or dependencies. Game rewards and NFT purchases are not yet enabled.
