@@ -31,3 +31,7 @@ The original site's mascot.webp is embedded directly in Genesis metadata as a We
 
 ## V1.2.3 artwork selection (website preview)
 Homepage: full-width `arcade-art/muni-universe-banner.webp`, a new rendering of the selected group banner with Pixel Pass, Neon Drift (sunglasses/beanie, no floral clothing), and Golden Dragon. The grand-prize card uses `arcade-art/genesis-grand-prize.webp` from the selected cat-only screenshot; the other three use `pixel-pass.webp`, `neon-drift.webp`, and `golden-dragon.webp` in the same directory. The image files must be uploaded before the layout displays them; no broken-image placeholders or substitutions are used. Existing draft Solidity metadata still references the previous art and names. Do not deploy the draft until its image storage and metadata are updated and tested. The current price/cap and Genesis reservation rules are unchanged.
+
+
+## V1.2.4 arcade layout
+The arcade now uses a full-width cinematic strip (`arcade-art/arcade-banner.webp`) derived from the original generated design, a separate cat-only Genesis showcase, and three responsive neon collectible cards above the existing free-play game. Wallet navigation leads to the existing tested wallet interface. No payment or reward features have been enabled. Artwork assets must be uploaded to arcade-art before showing; the contract still needs final metadata and testing. Homepage retains its separately approved full-width group banner.
