@@ -57,3 +57,19 @@
 .prizesPage .prizeHelp{max-width:1200px;margin-inline:auto}
 .prizesPage .neonCard .collectibleArt{overflow:hidden}.prizesPage .neonCard .collectibleArt img{height:100%;width:100%;object-fit:cover;object-position:center}
 @media(max-width:1100px){.prizesPage .neonCard .collectibleArt img{height:auto;object-fit:contain}}
+
+/* V1.5 — game library, shared neon style and responsive controls */
+.gamePicker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.gameChoice{--gameAccent:#f7a6c0;display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 10% 0%,#4b224766,transparent 70%),#21192b;color:var(--text);min-width:0}
+.gameChoice.memory{--gameAccent:#68deff}.gameChoice.snake{--gameAccent:#8dddc4}.gameChoice.reflex{--gameAccent:#ffd483}
+.gameChoice:hover,.gameChoice[aria-current=true]{border-color:var(--gameAccent);box-shadow:0 0 13px color-mix(in srgb,var(--gameAccent) 25%,transparent);text-decoration:none}
+.gameIcon{display:grid;place-items:center;width:48px;height:48px;background:#160f24;border:1px solid var(--gameAccent);border-radius:12px;color:var(--gameAccent);font-size:29px;font-weight:800}
+.gameChoice small{color:var(--gameAccent);font-size:10px;letter-spacing:.035em}.gameChoice strong{font-size:20px;letter-spacing:-.035em;line-height:1.2}.gameChoice>span:not(.gameIcon){font-size:13px;color:var(--muted);line-height:1.4}.gameChoice b{color:var(--gameAccent);margin-top:auto;font-size:13px}
+.arcadePage .gameStage{scroll-margin-top:110px;padding-top:30px}.memoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:440px;margin:auto}
+.memoryCard{aspect-ratio:1;font-size:clamp(20px,4vw,34px);padding:0;background:#160f21;color:#b99bbf;border:1px solid #59445f;touch-action:manipulation}.memoryCard.faceUp{color:#ffe1ab;background:#44283e;border-color:#ffd483}.memoryCard.matched{color:#9ee8d1;background:#153b38;border-color:#68b9a4;opacity:1}.memoryCard:disabled:not(.matched){opacity:.65}
+#snakeBoard{display:block;max-width:100%;width:360px;height:auto;aspect-ratio:1;margin:0 auto;border:1px solid #568d80;border-radius:12px;background:#101a21;image-rendering:pixelated}
+.snakeControls{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,42px);justify-content:center;gap:6px;margin-top:14px}.snakeControls button{padding:0;font-size:20px;touch-action:manipulation}.snakeControls button[data-dir=up]{grid-column:2}.snakeControls button[data-dir=left]{grid-column:1;grid-row:2}.snakeControls button[data-dir=down]{grid-column:2;grid-row:2}.snakeControls button[data-dir=right]{grid-column:3;grid-row:2}
+.reflexPad{display:flex;width:100%;min-height:260px;border-radius:16px;font-size:clamp(24px,4vw,40px);letter-spacing:-.03em;text-align:center;touch-action:manipulation;background:#251b35;border-color:#76558e;color:#eee3f5}
+.reflexPad[data-state=wait]{background:#4c193c;border-color:#ff74bd;color:#ffd5eb}.reflexPad[data-state=go]{background:#18794d;border-color:#9effc3;color:#fff;box-shadow:0 0 20px #39ce7788}.reflexPad[data-state=early]{background:#613c17;border-color:#ffd483;color:#fff0c6}
+@media(max-width:850px){.gamePicker{grid-template-columns:repeat(2,minmax(0,1fr))}.arcadePage .gameStage{scroll-margin-top:140px}}
+@media(max-width:400px){.gameChoice{padding:12px}.gameChoice strong{font-size:17px}.reflexPad{min-height:180px}.memoryGrid{gap:5px}}

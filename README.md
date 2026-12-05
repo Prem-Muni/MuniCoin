@@ -40,3 +40,7 @@ All pages share the same sticky navigation and selected-tab state on desktop and
 
 ## V1.4 — MUNIVerse and Prizes
 Five shared navigation destinations: Home, Arcade, Prizes, Token and Roadmap. Home crops the text-bearing top and bottom strips of the existing original banner and uses live HTML lettering, keeping the source file unchanged. Arcade retains its original header and Coin Catch, with a future-games section. Prizes uses the existing arcade banner with a live title overlay and the moved NFT collection; old arcade.html#shop links redirect to prizes.html#shop. Claim controls remain disabled pending contract deployment. No cryptocurrency or collectible smart contract changes.
+
+
+## V1.5 — Arcade expansion
+Four free browser games with a shared game picker, independent local personal records and desktop/mobile controls. Coin Catch keeps its existing code and storage key. Memory Match scores completed rounds, Snake scores collected coins, Neon Reflex records the best five-round average. Switching games or hiding the page ends active rounds; no rewards, wallet approvals or external dependencies are introduced. NFT claims remain disabled.
