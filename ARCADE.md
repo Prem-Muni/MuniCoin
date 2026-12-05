@@ -1,3 +1,7 @@
+# Current NFT contract and test plan
+
+See [NFT_DEPLOYMENT.md](NFT_DEPLOYMENT.md) for the current candidate and steps. The historical notes below describe earlier versions and are superseded where they differ, especially placeholder art, names and fully on-chain image storage.
+
 # Muni Arcade — phase 4 / V1.2
 ## Live today
 Coin Catch is free to play. The score is practice points stored in browser local storage, not a wallet balance or transferable MUNI. No blockchain requests, deposits, gambling, or reward claims are made by the game. The collectible shop is a preview only.

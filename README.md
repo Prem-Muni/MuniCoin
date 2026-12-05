@@ -44,3 +44,7 @@ Five shared navigation destinations: Home, Arcade, Prizes, Token and Roadmap. Ho
 
 ## V1.5 — Arcade expansion
 Four free browser games with a shared game picker, independent local personal records and desktop/mobile controls. Coin Catch keeps its existing code and storage key. Memory Match scores completed rounds, Snake scores collected coins, Neon Reflex records the best five-round average. Switching games or hiding the page ends active rounds; no rewards, wallet approvals or external dependencies are introduced. NFT claims remain disabled.
+
+
+## NFT contract candidate — final artwork
+The updated MuniCollectibles contract uses final edition names and immutable revision-pinned image URLs with SHA-256 fingerprints. See NFT_DEPLOYMENT.md and NFT_ARTWORK.json. A Remix test suite is provided but compilation and execution are pending. Claims remain disabled; no token balances or deployed contracts changed.

@@ -1,0 +1,50 @@
+{
+  "revision": "c15469bf03e316bd1b6847c0aa78d7a882409dc9",
+  "storage": "Revision-pinned GitHub HTTPS; not fully on-chain, hosting availability not guaranteed",
+  "editions": [
+    {
+      "edition": 0,
+      "name": "Pixel Pass",
+      "file": "pixel-pass.webp",
+      "uri": "https://raw.githubusercontent.com/Prem-Muni/MuniCoin/c15469bf03e316bd1b6847c0aa78d7a882409dc9/arcade-art/pixel-pass.webp",
+      "sha256": "17dfb91648dcd9cb7df3b3ef5dac6ae324db11f0b5f5ca535aca1672cb7da102",
+      "gitBlob": "eaab1d8a1822461081b8e3baf7d9267a78945b4b",
+      "cap": 250,
+      "priceMuni": 25,
+      "symbolicDisplayPriceMuni": null
+    },
+    {
+      "edition": 1,
+      "name": "Neon Drift",
+      "file": "neon-drift.webp",
+      "uri": "https://raw.githubusercontent.com/Prem-Muni/MuniCoin/c15469bf03e316bd1b6847c0aa78d7a882409dc9/arcade-art/neon-drift.webp",
+      "sha256": "7d1a0810ce64b56dc12ee1d2306b2186059ad283d4a29431bf1be54e727e0f71",
+      "gitBlob": "32700d6991367750fb33704854cd5e3050d35bee",
+      "cap": 100,
+      "priceMuni": 75,
+      "symbolicDisplayPriceMuni": null
+    },
+    {
+      "edition": 2,
+      "name": "Golden Dragon",
+      "file": "golden-dragon.webp",
+      "uri": "https://raw.githubusercontent.com/Prem-Muni/MuniCoin/c15469bf03e316bd1b6847c0aa78d7a882409dc9/arcade-art/golden-dragon.webp",
+      "sha256": "db20e5f6f468ed8a2c42085fb5dcde92ccf10bc26db7a9bba6fd699b25017a4e",
+      "gitBlob": "302947cece05508cd7ca402377f2459fa493cf83",
+      "cap": 25,
+      "priceMuni": 150,
+      "symbolicDisplayPriceMuni": null
+    },
+    {
+      "edition": 3,
+      "name": "Muni Genesis",
+      "file": "genesis-grand-prize.webp",
+      "uri": "https://raw.githubusercontent.com/Prem-Muni/MuniCoin/c15469bf03e316bd1b6847c0aa78d7a882409dc9/arcade-art/genesis-grand-prize.webp",
+      "sha256": "60a43327ed61a35d1f425527867041422e0d99eea25155185b60d0e45591aac9",
+      "gitBlob": "2bb63928dbec038bf52036a30e8b624b60f80667",
+      "cap": 1,
+      "priceMuni": null,
+      "symbolicDisplayPriceMuni": 1000000
+    }
+  ]
+}
