@@ -35,3 +35,6 @@ Homepage: full-width `arcade-art/muni-universe-banner.webp`, a new rendering of 
 
 ## V1.2.4 arcade layout
 The arcade now uses a full-width cinematic strip (`arcade-art/arcade-banner.webp`) derived from the original generated design, a separate cat-only Genesis showcase, and three responsive neon collectible cards above the existing free-play game. Wallet navigation leads to the existing tested wallet interface. No payment or reward features have been enabled. Artwork assets must be uploaded to arcade-art before showing; the contract still needs final metadata and testing. Homepage retains its separately approved full-width group banner.
+
+## V1.4 — Dedicated prize gallery
+The existing NFT collection preview is now at prizes.html#shop. Arcade remains games-only. The Genesis card retains its symbolic 1,000,000 MUNI value and permanent reservation; the Home banner instead displays “1 of 1 NFT”. The approved original image files are unchanged; the website uses a crop and live text for Home and a title overlay for Prizes. No claim, reward or purchase functionality has been enabled. Final NFT metadata and contract tests remain outstanding.

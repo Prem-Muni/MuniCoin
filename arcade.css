@@ -46,3 +46,14 @@
 @media(max-width:1100px){.neonCard{grid-template-columns:1fr}.mythicShowcase{grid-template-columns:1fr 1fr}.genesisFacts{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center}.genesisFacts>small{grid-column:1/-1}.genesisFacts dl{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}}
 @media(max-width:650px){.arcadePage .universeNav{justify-content:space-between;gap:8px}.universeNav nav{order:3;width:100%;justify-content:space-between;gap:6px;padding:3px 0}.universeNav nav a{font-size:12px}.universeNav .activeNav{padding:5px 7px}.universeNav .walletNav{font-size:11px;padding:8px}.mythicShowcase{grid-template-columns:1fr;gap:14px}.genesisFacts{grid-column:auto;grid-template-columns:1fr}.genesisFacts dl{grid-template-columns:1fr}.neonCollection{grid-template-columns:1fr}.neonCard{grid-template-columns:1fr 1fr}.collectionTitle{gap:8px;letter-spacing:.06em}.arcadePage .notice{align-items:center}.neonCard .collectibleArt img{max-width:none}.arcadePage .universeMain{padding-inline:12px}}
 @media(max-width:360px){.neonCard{grid-template-columns:1fr}}
+
+/* V1.4 prizes: retain original arcade image, replace the title at the existing text position */
+.prizesCinematic{position:relative}
+.prizesBannerTitle{position:absolute;top:0;left:52.2%;width:24.4%;height:33.8%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;text-align:center;padding:0 1%;background:radial-gradient(ellipse at 50% 50%,#20102f 57%,#1b102a 85%,#1b102a);box-shadow:0 0 9px 3px #1b102a;overflow:hidden}
+.prizesBannerTitle h1{font:700 clamp(12px,2.55vw,48px)/1.1 Georgia,serif;color:#ffe0a0;text-transform:uppercase;white-space:nowrap;margin:0;text-shadow:0 0 8px #f7ad5d}
+.prizesBannerTitle p{font-size:clamp(7px,1vw,18px);color:#f3e5f5;margin:0;white-space:nowrap}
+.prizesCinematic.bannerUnavailable{min-height:120px}.bannerUnavailable .prizesBannerTitle{position:static;width:100%;height:auto;padding:24px}
+.arcadePage .gamesIntro{padding:28px 0 12px}.gamesIntro h1{font-size:clamp(32px,4vw,60px);margin:8px 0}.gamesIntro .lede{max-width:780px}
+.prizesPage .prizeHelp{max-width:1200px;margin-inline:auto}
+.prizesPage .neonCard .collectibleArt{overflow:hidden}.prizesPage .neonCard .collectibleArt img{height:100%;width:100%;object-fit:cover;object-position:center}
+@media(max-width:1100px){.prizesPage .neonCard .collectibleArt img{height:auto;object-fit:contain}}

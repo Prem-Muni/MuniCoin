@@ -37,3 +37,6 @@ Muni Genesis #0 is a one-of-one honorary NFT with a symbolic display price of 1,
 - Token (token.html): existing live on-chain dashboard, wallet, ownership, transfers and tokenomics. app.js remains unchanged and loads only on Token. Legacy homepage fragment links redirect to their new destinations.
 - Roadmap (roadmap.html): completed milestones, in-progress collectible contract and future rewards / independent blockchain exploration.
 All pages share the same sticky navigation and selected-tab state on desktop and mobile. No new blockchain writes, contracts or dependencies. Game rewards and NFT purchases are not yet enabled.
+
+## V1.4 — MUNIVerse and Prizes
+Five shared navigation destinations: Home, Arcade, Prizes, Token and Roadmap. Home crops the text-bearing top and bottom strips of the existing original banner and uses live HTML lettering, keeping the source file unchanged. Arcade retains its original header and Coin Catch, with a future-games section. Prizes uses the existing arcade banner with a live title overlay and the moved NFT collection; old arcade.html#shop links redirect to prizes.html#shop. Claim controls remain disabled pending contract deployment. No cryptocurrency or collectible smart contract changes.
