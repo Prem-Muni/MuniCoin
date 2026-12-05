@@ -4,3 +4,5 @@
 [data-stale=true]:not(#dataStatus):not(#holderStatus){opacity:.72} .stats strong[data-stale=true]::after{content:' · stale';font-size:11px;color:#ffd09d;letter-spacing:0}
 /* Genesis artwork: keep the original brand and wallet icon intact. */
 .mascot:has(.genesisHeroImage){aspect-ratio:1.5;min-height:0}.mascot:has(.genesisHeroImage) .orbit{display:none}.mascot .genesisHeroImage{width:100%;height:auto;border:1px solid #cba362;border-radius:18px;box-shadow:0 0 28px #f7a6c02a;filter:none}.mascot:has(.genesisHeroImage) .orbit-label{z-index:2;bottom:5%;right:4%}@media(max-width:800px){.mascot:has(.genesisHeroImage){max-width:440px; margin-top:20px}}
+/* V1.2.3: full-viewport universe banner; original artwork ratio is preserved. */
+.universeBanner{margin:0;width:100%;max-width:none;padding:0;background:#170f20}.universeBanner img{display:block;width:100%;height:auto;max-width:none}.hero.bannerIntro{display:block;min-height:0;padding:28px 0 32px}.hero.bannerIntro h1{font-size:clamp(32px,4.2vw,58px);margin:8px 0 12px}.hero.bannerIntro .lede{max-width:780px}.hero.bannerIntro .actions{margin-top:16px}
