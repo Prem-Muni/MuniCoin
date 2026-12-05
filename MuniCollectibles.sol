@@ -49,7 +49,10 @@ contract MuniCollectibles is ERC721, ReentrancyGuard {
 
     function price(uint8 edition) public pure returns (uint256) {
         require(edition < GENESIS_EDITION, "Edition not purchasable");
-        return (edition == 0 ? 25 : edition == 1 ? 75 : 150) * 1e18;
+        // Return compile-time base-unit constants to avoid narrow integer arithmetic.
+        if (edition == 0) return 25 ether;
+        if (edition == 1) return 75 ether;
+        return 150 ether;
     }
 
     function cap(uint8 edition) public pure returns (uint256) {
