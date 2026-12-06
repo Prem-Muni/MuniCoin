@@ -6,3 +6,48 @@
 
 /* Unified wallet and purchase panel */
 .prizesPage .unifiedShop{margin:20px 0 24px}.prizesPage .unifiedShop .prizeCheckout{border-top:1px solid #4b385c;margin:20px 0 0;padding:18px 0 0;border-radius:0}.unifiedShop .prizeCheckout .actions:not(:has(>:not([hidden]))){display:none}.unifiedShop .prizeCheckout #nftWallet{margin:10px 0}.unifiedShop .prizeCheckout #nftStatus{margin:10px 0}.unifiedShop .prizeCheckout .checkoutSteps{margin:12px 0 4px}.prizesPage .shopHeading{margin:20px 0 14px}.prizesPage .shopHeading h2{font-size:clamp(1.45rem,2.6vw,2.1rem)}
+
+/* Compact storefront: prioritize collectibles over decorative header and account controls. */
+.prizesPage .compactPrizes #shop{padding-top:16px}
+.compactShopHeader{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+.compactShopHeader .eyebrow{margin:0 0 4px;font-size:.7rem}
+.compactShopHeader h1{font-size:clamp(1.8rem,3vw,2.65rem);line-height:1.05;letter-spacing:-.04em;margin:0;color:#ffe0a0}
+.compactShopHeader p:not(.eyebrow){font-size:.87rem;margin:5px 0 0;color:#cbbbd4}
+.compactShopLinks{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.compactShopLinks .button,.compactShopLinks button{padding:7px 11px;font-size:.8rem}
+.prizesPage .compactWallet{padding:12px 16px;margin:0 0 14px;border-radius:12px}
+.compactWalletTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.compactWalletTop .tag{font-size:.62rem;padding:4px 8px}
+.compactWalletTop .prizeAddress{flex:1 1 240px;margin:0;font-size:.76rem;min-width:0}
+.compactWallet .prizeMetrics{gap:8px;margin:10px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.compactWallet .prizeMetrics>div{padding:9px 11px;gap:3px;border-radius:8px}
+.compactWallet .prizeMetrics small{font-size:.73rem}.compactWallet .prizeMetrics span{font-size:.65rem}
+.compactWallet .prizeMetrics strong{font-size:clamp(1rem,1.8vw,1.5rem);line-height:1.15}
+.compactCheckout{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.compactShopInstructions{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;font-size:.81rem;color:#f3e6f5}
+.compactShopInstructions span{color:#cbbbd4;font-size:.73rem}
+.compactWallet .compactPurchaseActions{margin:0;gap:7px}
+.compactWallet .compactPurchaseActions:not(:has(>:not([hidden]))){display:none}
+.compactWallet .compactPurchaseActions button{padding:7px 11px;font-size:.8rem}
+.compactPurchaseStatus{font-size:.78rem;color:#d9c7e2;margin:7px 0 0;overflow-wrap:anywhere}
+.compactWallet .shopRecovery{margin:7px 0;gap:8px}.compactWallet .shopRecovery:not(:has(>:not([hidden]))){display:none}
+.compactWallet #diagnosticStatus:empty{display:none}
+.compactWalletDetails{margin-top:7px;font-size:.75rem;color:#cbbbd4}.compactWalletDetails summary{cursor:pointer;color:#cbbbd4}.compactWalletDetails p{margin:6px 0;overflow-wrap:anywhere}
+.compactWallet [hidden]{display:none!important}
+.compactCollectionHeading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
+.compactCollectionHeading h2{font-size:clamp(1.2rem,2vw,1.65rem);margin:0}.compactCollectionHeading span{font-size:.78rem}
+.compactPrizes .neonCollection{gap:12px}
+.compactPrizes .neonCard{min-height:190px;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+.compactPrizes .neonCard .collectibleArt img{height:100%;width:100%;object-fit:cover}
+.compactPrizes .collectibleInfo{padding:12px;gap:5px}
+.compactPrizes .neonCard h3{font-size:clamp(17px,1.7vw,25px)}
+.compactPrizes .neonCard .collectiblePrice{padding-top:4px}
+.compactPrizes .neonCard .collectiblePrice strong{font-size:clamp(18px,1.65vw,27px)}
+.compactPrizes .neonCard button{font-size:.78rem;min-height:36px;opacity:1}
+.compactPrizes .neonCard button:not(:disabled){background:var(--accent);border-color:var(--accent);color:#211225;font-weight:800}
+.compactPrizes .neonCard button:disabled{opacity:.55}
+.compactPrizes .previewNote{margin:10px 0;font-size:.72rem}
+@media(min-width:1000px){.compactPrizes .neonCard .collectibleArt{max-height:255px}}
+@media(max-width:1000px){.compactPrizes .neonCollection{grid-template-columns:repeat(3,minmax(0,1fr))}.compactPrizes .neonCard{grid-template-columns:1fr}.compactPrizes .neonCard .collectibleArt{height:160px}.compactPrizes .neonCard .collectibleArt img{object-fit:contain}}
+@media(max-width:680px){.compactWallet .prizeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.compactPrizes .neonCollection{grid-template-columns:1fr}.compactPrizes .neonCard{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);min-height:0}.compactPrizes .neonCard .collectibleArt{height:auto;min-height:150px}.compactPrizes .neonCard .collectibleArt img{object-fit:cover}.compactShopLinks{width:100%}.compactWalletTop .prizeAddress{flex-basis:100%}}
+@media(max-width:350px){.compactPrizes .neonCard{grid-template-columns:1fr}.compactPrizes .neonCard .collectibleArt{height:180px}}
