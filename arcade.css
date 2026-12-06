@@ -76,3 +76,12 @@
 
 /* Clear onboarding: practice versus earning, before the game picker. */
 .playModeGuide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.playModeGuide>div{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid #51405d;border-radius:12px;background:#1c1526}.playModeGuide>div:last-child{border-color:#42665e;background:#192725}.playModeGuide strong{font-size:1rem;color:#ffdb9c}.playModeGuide>div:last-child strong{color:#9fe5cc}.playModeGuide span{font-size:.88rem;color:#d5c5dc;line-height:1.5}.playModeGuide a{align-self:flex-start;color:#a1eed5;font-weight:700;font-size:.88rem}.rewardWelcome{line-height:1.6}.rewardWelcome strong{color:#ffdb9c}.rewardSetupDetails{margin:12px 0 18px}.rewardSetupDetails summary{cursor:pointer;color:#e5b4d0;font-size:.86rem;font-weight:600}.rewardSetupDetails p{margin:10px 0 0}@media(max-width:600px){.playModeGuide{grid-template-columns:1fr}}
+
+/* Compact arcade illustrations; gameplay and reward controls remain unchanged. */
+.fastArcade .fastGamePicker .gameChoice{min-width:0;padding:8px;gap:10px;align-items:center;min-height:0}
+.fastArcade .fastGamePicker .gameThumb{display:block;flex:0 0 auto;width:clamp(52px,6.3vw,104px);height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:8px;border:1px solid #8652a36b;background:#140d22}
+.fastArcade .fastGamePicker .gameChoice>div{min-width:0;overflow-wrap:anywhere}
+.fastArcade .fastMission .gameMissionArt{display:block;width:100%;height:auto;aspect-ratio:4/3;max-width:300px;margin:0 auto 12px;border-radius:10px;object-fit:contain}
+.fastArcade .fastGamePicker .gameChoice:hover .gameThumb,.fastArcade .fastGamePicker .gameChoice[aria-current=true] .gameThumb{border-color:currentColor}
+@media(max-width:850px){.fastArcade .fastGamePicker .gameThumb{width:clamp(48px,9vw,80px)}.fastArcade .fastMission .gameMissionArt{display:none}}
+@media(max-width:400px){.fastArcade .fastGamePicker .gameChoice{gap:6px;padding:6px}.fastArcade .fastGamePicker .gameThumb{width:42px}.fastArcade .fastGamePicker .gameChoice strong{font-size:.82rem}.fastArcade .fastGamePicker .gameChoice small{font-size:.65rem}}
