@@ -42,3 +42,6 @@ The owner reported the first website payout as paid; 4 MUNI lifetime payments an
 
 ## V2.1 player onboarding
 Arcade offers direct MetaMask account selection on Sepolia or manual public address entry. Connection requests account permission only; no signature, transaction or approval. The selected non-treasury address is persisted locally and does not silently follow wallet account changes. Changing/turning off the saved recipient cancels active round eligibility; no retroactive rewards. All four games display practice/reward mode. Shared primary button contrast corrected, with four-step instructions. Existing queue, contract and payment verification unchanged. Static tests performed; live wallet and visual checks pending.
+
+## Prizes shared wallet experience
+Prizes defaults to the saved Arcade recipient for public balance, confirmed rewards on the current UTC payout day, pending local requests and NFT collection. Live shop inventory is public; already-authorized matching MetaMask accounts are reused without a new account request, and purchases require matching account, Sepolia and explicit confirmation. Viewing another public collection does not change the saved reward recipient or transaction wallet. Genesis remains reserved. No changes to reward limits or contracts, no funds moved. Static checks passed; live visual/browser validation pending.
