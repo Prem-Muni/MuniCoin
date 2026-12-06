@@ -38,7 +38,7 @@
 .compactCollectionHeading h2{font-size:clamp(1.2rem,2vw,1.65rem);margin:0}.compactCollectionHeading span{font-size:.78rem}
 .compactPrizes .neonCollection{gap:12px}
 .compactPrizes .neonCard{min-height:190px;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
-.compactPrizes .neonCard .collectibleArt img{height:100%;width:100%;object-fit:cover}
+.compactPrizes .neonCard .collectibleArt img{height:100%;width:100%;object-fit:contain}
 .compactPrizes .collectibleInfo{padding:12px;gap:5px}
 .compactPrizes .neonCard h3{font-size:clamp(17px,1.7vw,25px)}
 .compactPrizes .neonCard .collectiblePrice{padding-top:4px}
@@ -49,7 +49,7 @@
 .compactPrizes .previewNote{margin:10px 0;font-size:.72rem}
 @media(min-width:1000px){.compactPrizes .neonCard .collectibleArt{max-height:255px}}
 @media(max-width:1000px){.compactPrizes .neonCollection{grid-template-columns:repeat(3,minmax(0,1fr))}.compactPrizes .neonCard{grid-template-columns:1fr}.compactPrizes .neonCard .collectibleArt{height:160px}.compactPrizes .neonCard .collectibleArt img{object-fit:contain}}
-@media(max-width:680px){.compactWallet .prizeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.compactPrizes .neonCollection{grid-template-columns:1fr}.compactPrizes .neonCard{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);min-height:0}.compactPrizes .neonCard .collectibleArt{height:auto;min-height:150px}.compactPrizes .neonCard .collectibleArt img{object-fit:cover}.compactShopLinks{width:100%}.compactWalletTop .prizeAddress{flex-basis:100%}}
+@media(max-width:680px){.compactWallet .prizeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.compactPrizes .neonCollection{grid-template-columns:1fr}.compactPrizes .neonCard{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);min-height:0}.compactPrizes .neonCard .collectibleArt{height:auto;min-height:150px}.compactPrizes .neonCard .collectibleArt img{object-fit:contain}.compactShopLinks{width:100%}.compactWalletTop .prizeAddress{flex-basis:100%}}
 @media(max-width:350px){.compactPrizes .neonCard{grid-template-columns:1fr}.compactPrizes .neonCard .collectibleArt{height:180px}}
 
 /* Collection uses the same slim wallet strip and compact artwork cards as the shop. */
@@ -75,3 +75,7 @@
 @media(max-width:1000px){.compactOwnedCards{grid-template-columns:repeat(3,minmax(0,1fr))}.compactOwnedCards .ownedCard{grid-template-columns:1fr}.compactOwnedCards .ownedCard img{height:170px}}
 @media(max-width:680px){.compactOwnedCards{grid-template-columns:1fr}.compactOwnedCards .ownedCard{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);min-height:150px}.compactOwnedCards .ownedCard img{height:100%;max-height:210px}.compactOwned .collectionMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}.compactOwned .collectionMetrics>div{padding:7px}.compactOwned .collectionMetrics strong{font-size:.95rem}}
 @media(max-width:350px){.compactOwnedCards .ownedCard{grid-template-columns:1fr}.compactOwnedCards .ownedCard img{height:175px}.compactOwned .collectionMetrics{grid-template-columns:1fr}}
+
+/* Preserve the full original NFT artwork and baked-in edition labels at every viewport. */
+.prizesPage .compactPrizes .neonCard .collectibleArt{align-items:center;justify-content:center;background:#100b18}
+.prizesPage .compactPrizes .neonCard .collectibleArt img{display:block;width:100%;height:100%;max-width:100%;min-width:0;object-fit:contain;object-position:center}
