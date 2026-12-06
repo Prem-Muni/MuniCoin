@@ -17,11 +17,11 @@ try{localStorage.setItem(KEY+'.test','1');localStorage.removeItem(KEY+'.test');}
 function savePending(v){if(v)localStorage.setItem(KEY,JSON.stringify(v));else localStorage.removeItem(KEY);pending=v;}
 function render(){
  const good=chain===BigInt(CHAIN)&&!!account,expected=saved(),mismatch=!!expected&&account!==expected,blocked=busy||refreshing||!!pending||!storageOK;
- $('nftConnect').disabled=busy||refreshing;$('nftConnect').textContent=account&&!mismatch?'Refresh wallet':'Connect MetaMask';$('prizeCheckoutMode').textContent=good&&!mismatch&&ready&&account!==TREASURY?'READY TO PURCHASE':mismatch&&account?'SELECT REWARD WALLET':'VIEW ONLY';
+ $('nftConnect').disabled=busy||refreshing;$('nftConnect').hidden=good&&!mismatch;$('nftConnect').textContent=account&&mismatch?'Connect reward wallet':'Connect MetaMask';$('prizeCheckoutMode').textContent=good&&!mismatch&&ready&&account!==TREASURY?'READY TO PURCHASE':mismatch&&account?'SELECT REWARD WALLET':'VIEW ONLY';
  $('nftSwitch').hidden=!account||good;$('nftSwitch').disabled=busy;
- $('nftRefresh').disabled=!p||busy||refreshing;
+ 
  $('nftRevoke').disabled=!good||!ready||blocked||mismatch||allowance===0n;
- $('nftWallet').textContent=account?(good?'Sepolia · '+account+(ready?' · '+format(balance)+' MUNI · Approval: '+format(allowance)+' MUNI':' · Checking contract…'):'Wrong network · Switch to Sepolia'):'Wallet not connected.';
+ $('nftWallet').textContent=account?(good?(expected===account?'Saved Arcade wallet matched · Sepolia':'Sepolia · '+account)+(ready?(expected===account?'':' · '+format(balance)+' MUNI')+' · NFT approval: '+format(allowance)+' MUNI':' · Checking contract…'):'Wrong network · Switch to Sepolia'):'Wallet not connected.';
  buttons.forEach((b,i)=>{const s=$('nftStock'+i);s.textContent=ready?String(stock[i])+' of '+caps[i]+' remaining':publicStock?publicStock[i]+' of '+caps[i]+' remaining':'Live inventory — awaiting data';b.disabled=!good||mismatch||!ready||blocked||stock[i]===0n||balance<prices[i]||account===TREASURY;b.textContent=pending?'Transaction pending':!good?'Connect purchase wallet':mismatch?'Select reward wallet':!ready?'Checking contract':stock[i]===0n?'Sold out':account===TREASURY?'Treasury cannot purchase':balance<prices[i]?'Insufficient MUNI':allowance===prices[i]?'Claim · '+format(prices[i])+' MUNI':'Approve '+format(prices[i])+' MUNI';});
  $('nftUnlock').hidden=!pending||!!pending.hash||busy;
  if(pending?.hash){$('nftTx').href=scan+'/tx/'+pending.hash;$('nftTx').hidden=false;}
@@ -70,7 +70,7 @@ async function sendLocked(i,revoke=false){if(busy||refreshing||!ready||!storageO
  for(let n=0;n<12&&pending;n++){await new Promise(r=>setTimeout(r,4000));if((await context()).chain!==BigInt(CHAIN))break;if(await settle())break;}
  }catch(e){if(requested&&Number(e.code)===4001&&!pending?.hash){savePending(null);say('Transaction rejected in MetaMask.');}else say((requested?'Transaction outcome uncertain; check MetaMask activity before retrying. ':'Not submitted: ')+(e.message||e));}finally{busy=false;render();if(!pending&&account&&chain===BigInt(CHAIN)){const saved=$('nftStatus').textContent;await refresh();if(ready)say(saved);}}}
 $('nftConnect').addEventListener('click',connect);$('nftSwitch').addEventListener('click',async()=>{try{await request('wallet_switchEthereumChain',[{chainId:CHAIN}]);await refresh();}catch(e){say('Enable Sepolia in MetaMask and retry. '+(e.message||e));}});
-$('nftRefresh').addEventListener('click',refresh);$('nftRevoke').addEventListener('click',()=>send(0,true));buttons.forEach((b,i)=>b.addEventListener('click',()=>send(i)));
+window.addEventListener('muni:refresh-prize-wallet',()=>{if(p&&!busy&&!refreshing)refresh();});$('nftRevoke').addEventListener('click',()=>send(0,true));buttons.forEach((b,i)=>b.addEventListener('click',()=>send(i)));
 $('nftUnlock').addEventListener('click',()=>{if(!busy&&pending&&!pending.hash&&confirm('Only unlock after checking MetaMask Activity and confirming the prior request was never submitted. Unlock?')){savePending(null);refresh();}});
 window.addEventListener('storage',e=>{if(e.key===KEY){loadPending();render();}});
 window.addEventListener('muni:public-stock',e=>{const v=e.detail?.stock;if(Array.isArray(v)&&v.length===3&&v.every((x,i)=>typeof x==='string'&&/^\d+$/.test(x)&&BigInt(x)<=caps[i])){publicStock=v;publicBlock=e.detail.block;render();}});window.addEventListener('storage',e=>{if(e.key===SET||e.key===null){if(p)refresh();else render();}});render();const existing=provider();if(existing){attach(existing);refresh();}else say('Browse inventory freely. Connect MetaMask when ready to purchase.');
