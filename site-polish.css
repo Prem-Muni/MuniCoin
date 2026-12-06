@@ -1,0 +1,40 @@
+/* MuniCoin V2.0 — shared presentation, no changes to on-chain controls. */
+:root{scroll-padding-top:112px}
+section[id],article[id]{scroll-margin-top:20px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #f4ce88;outline-offset:4px}
+button:not(:disabled){cursor:pointer}
+button:disabled{cursor:not-allowed}
+.siteNavInner{gap:12px}
+.releaseHighlights,.queueMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.releaseHighlights>div,.queueMetrics>div{padding:18px;background:var(--surface,#201827);border:1px solid var(--line,#4b385c);border-radius:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.releaseHighlights small,.queueMetrics small{font-size:.72rem;letter-spacing:.08em;color:#d8bddb;font-weight:700}
+.releaseHighlights strong,.queueMetrics strong{font-size:clamp(1.2rem,2.1vw,1.85rem);color:#ffdb9c;line-height:1.2}
+.releaseHighlights span{font-size:.83rem;color:#cbbbd4}
+.queueMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sectionNav{flex-wrap:wrap;gap:8px}
+.sectionNav a{white-space:nowrap}
+.playerRewards .sectionhead{align-items:center;flex-wrap:wrap}
+.playerRewards .sectionhead h2{margin:0}
+.playerRewards .playerMetrics{margin:18px 0}
+.playerRewards .rewardTotals span{font-size:.82rem;line-height:1.35}
+.rewardThresholds{margin-top:22px;border-top:1px solid #4b385c;padding-top:15px}
+.rewardThresholds summary{cursor:pointer;color:#ffdb9c;font-weight:700}
+.rewardResult:not(:empty){border-left:3px solid #dba86c;background:#2a2034;padding:10px 12px;border-radius:6px;line-height:1.5}
+.requestTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.requestBadge{font-size:.74rem;font-weight:800;letter-spacing:.035em;color:#ffdb9c;border:1px solid #795d47;border-radius:999px;padding:4px 10px;background:#34273a}
+.requestRow[data-state=paid] .requestBadge{color:#a1eed5;background:#15342e;border-color:#406c5f}
+.requestRow[data-state=rejected] .requestBadge,.requestRow[data-state=reverted] .requestBadge{color:#e9b6bd;background:#37202c;border-color:#805263}
+.requestRow[data-state=submitted] .requestBadge{color:#b6cff9;background:#202b42;border-color:#526786}
+.requestPanel .requestRow .actions{align-items:center}
+.budgetMeter{margin-top:20px;padding:14px;border-radius:10px;border:1px solid #4b385c;background:#171020}
+.budgetMeter>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.budgetMeter small{color:#cbbbd4}
+.budgetMeter strong{color:#9fe5cc;font-size:.9rem}
+.budgetMeter progress{width:100%;height:10px;accent-color:#86d9bc;margin-top:10px}
+#rewardStatus[data-state=active],#rewardState[data-state=active]{color:#9fe5cc}
+#rewardStatus[data-state=stale],#rewardState[data-state=stale]{color:#ffcb85}
+.rewardLedger .tablewrap{overflow-x:auto}
+.requestPanel input{width:100%;max-width:100%}
+.collectionJump{flex-wrap:wrap}
+@media(max-width:850px){:root{scroll-padding-top:150px}.releaseHighlights{grid-template-columns:repeat(2,minmax(0,1fr))}.siteNavInner{gap:7px 12px}}
+@media(max-width:560px){.releaseHighlights>div,.queueMetrics>div{padding:12px}.queueMetrics{grid-template-columns:1fr}.requestPanel .actions input{flex-basis:100%}.requestTitle{align-items:flex-start}.budgetMeter>div{display:grid}.releaseHighlights strong{font-size:1.2rem}}
