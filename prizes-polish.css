@@ -79,3 +79,42 @@
 /* Preserve the full original NFT artwork and baked-in edition labels at every viewport. */
 .prizesPage .compactPrizes .neonCard .collectibleArt{align-items:center;justify-content:center;background:#100b18}
 .prizesPage .compactPrizes .neonCard .collectibleArt img{display:block;width:100%;height:100%;max-width:100%;min-width:0;object-fit:contain;object-position:center}
+
+/* Artwork-first cards: let each landscape image determine its own natural height.
+   No fixed image box, zoom, crop, or letterboxing at any screen width. */
+.prizesPage .compactPrizes .neonCard,
+.prizesPage .compactOwnedCards .ownedCard{
+ display:flex;flex-direction:column;min-height:0;gap:0;align-items:stretch;overflow:hidden;
+}
+.prizesPage .compactPrizes .neonCard .collectibleArt{
+ display:block;width:100%;height:auto;min-height:0;max-height:none;
+ flex:none;background:transparent;overflow:hidden;
+}
+.prizesPage .compactPrizes .neonCard .collectibleArt img,
+.prizesPage .compactOwnedCards .ownedCard img{
+ display:block;width:100%;height:auto;min-height:0;max-height:none;max-width:100%;
+ object-fit:contain;object-position:center;align-self:stretch;flex:none;background:transparent;
+}
+.prizesPage .compactPrizes .neonCard .collectibleInfo{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:5px 10px;padding:10px 12px;flex:1;
+}
+.prizesPage .compactPrizes .neonCard .editionLabel{grid-column:1/-1;font-size:.68rem;letter-spacing:.07em}
+.prizesPage .compactPrizes .neonCard h3{grid-column:1;grid-row:2;margin:0;font-size:clamp(17px,1.55vw,25px)}
+.prizesPage .compactPrizes .neonCard .collectibleInfo>p:not([id]){grid-column:1/-1;font-size:.8rem;line-height:1.35}
+.prizesPage .compactPrizes .neonCard .collectiblePrice{grid-column:2;grid-row:2;margin:0;padding:0;justify-content:flex-end;gap:4px}
+.prizesPage .compactPrizes .neonCard .collectiblePrice strong{font-size:clamp(16px,1.45vw,24px)}
+/* Edition size is already shown in the live inventory line. */
+.prizesPage .compactPrizes .neonCard .collectiblePrice span{display:none}
+.prizesPage .compactPrizes .neonCard .collectibleInfo>p[id]{grid-column:1/-1;font-size:.79rem}
+.prizesPage .compactPrizes .neonCard .collectibleInfo>button{grid-column:1/-1;margin:3px 0 0;min-height:34px;align-self:end}
+.prizesPage .compactOwnedCards .ownedCardBody{flex:1;padding:10px 12px}
+.prizesPage .compactOwnedCards .ownedCardBody h3{font-size:clamp(17px,1.55vw,25px)}
+@media(max-width:1000px) and (min-width:681px){
+ .prizesPage .compactPrizes .neonCard .collectibleInfo{grid-template-columns:minmax(0,1fr)}
+ .prizesPage .compactPrizes .neonCard .collectiblePrice{grid-column:1;grid-row:auto;justify-content:flex-start}
+}
+@media(max-width:380px){
+ .prizesPage .compactPrizes .neonCard .collectibleInfo{grid-template-columns:minmax(0,1fr)}
+ .prizesPage .compactPrizes .neonCard .collectiblePrice{grid-column:1;grid-row:auto;justify-content:flex-start}
+}
