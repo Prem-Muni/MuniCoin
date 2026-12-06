@@ -15,3 +15,6 @@ Reviewed repository snapshot ff69039e53516f23559719410e7659db3fb71c62. This is a
 - Independently verify all three deployed contracts and treasury ownership; complete outstanding contract tests and review.
 - Harden and test transaction flows before restoring signing; validate manual gameplay eligibility workflow before funding.
 - Separately authorize a 100 MUNI transfer and activation after review. No funding or activation in this commit.
+
+## Temporary owner diagnostic
+At the owner's request, a limited diagnostic on the original Prizes page opens MetaMask requests for existing test-only Account 1 on Sepolia and Pixel Pass only. Normal shop, token transfers and reward payouts stay paused. It uses exact approval only, explicit user gestures, a browser lock and pending checks. Cancel on any alert; cancel the purchase preview even if clean. A clean preview is not a security clearance. The diagnostic is not a server-side access control; it is a frontend restriction, and must be removed after testing. Browser execution remains unverified. No approval or purchase has been sent by this change.
