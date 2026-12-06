@@ -51,3 +51,27 @@
 @media(max-width:1000px){.compactPrizes .neonCollection{grid-template-columns:repeat(3,minmax(0,1fr))}.compactPrizes .neonCard{grid-template-columns:1fr}.compactPrizes .neonCard .collectibleArt{height:160px}.compactPrizes .neonCard .collectibleArt img{object-fit:contain}}
 @media(max-width:680px){.compactWallet .prizeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.compactPrizes .neonCollection{grid-template-columns:1fr}.compactPrizes .neonCard{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);min-height:0}.compactPrizes .neonCard .collectibleArt{height:auto;min-height:150px}.compactPrizes .neonCard .collectibleArt img{object-fit:cover}.compactShopLinks{width:100%}.compactWalletTop .prizeAddress{flex-basis:100%}}
 @media(max-width:350px){.compactPrizes .neonCard{grid-template-columns:1fr}.compactPrizes .neonCard .collectibleArt{height:180px}}
+
+/* Collection uses the same slim wallet strip and compact artwork cards as the shop. */
+.prizesPage .compactOwned{margin:26px 0 0;padding:16px 0 12px;max-width:none}
+.compactOwned .compactShopHeader h2{font-size:clamp(1.45rem,2.4vw,2rem);margin:0;letter-spacing:-.035em}
+.compactOwned .collectionMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.compactOwned .collectionOther{margin:7px 0 0}
+.compactOwned .collectionOther .actions{margin:8px 0}
+.compactOwned .collectionOther button{font-size:.8rem;padding:7px 11px}
+.compactOwned .collectionForm{margin:10px 0}
+.compactOwnedCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.compactOwnedCards .ownedCard{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:stretch;min-height:190px;border-radius:15px;background:linear-gradient(125deg,#301332,#190d25)}
+.compactOwnedCards .ownedCard[data-edition="1"]{background:linear-gradient(125deg,#073450,#081b2b)}
+.compactOwnedCards .ownedCard[data-edition="2"]{background:linear-gradient(125deg,#472133,#1c1129)}
+.compactOwnedCards .ownedCard img{width:100%;height:100%;max-height:245px;object-fit:contain;align-self:center;background:#100b18}
+.compactOwnedCards .ownedCardBody{padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.compactOwnedCards .ownedCardBody h3{font-size:clamp(17px,1.7vw,25px);line-height:1.15;margin:0}
+.compactOwnedCards .ownedCardBody p{margin:0;font-size:.82rem;line-height:1.4}
+.compactOwnedCards .ownedCardBody a{font-size:.78rem;margin-top:auto;padding-top:6px}
+.compactOwnedCards .ownedCardBody .ownedVerified{font-size:.75rem}
+.compactOwned .collectionEmpty{padding:16px;margin:10px 0}
+.collectionEmpty p{margin:6px 0 12px;font-size:.85rem;color:#cbbbd4}
+@media(max-width:1000px){.compactOwnedCards{grid-template-columns:repeat(3,minmax(0,1fr))}.compactOwnedCards .ownedCard{grid-template-columns:1fr}.compactOwnedCards .ownedCard img{height:170px}}
+@media(max-width:680px){.compactOwnedCards{grid-template-columns:1fr}.compactOwnedCards .ownedCard{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);min-height:150px}.compactOwnedCards .ownedCard img{height:100%;max-height:210px}.compactOwned .collectionMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}.compactOwned .collectionMetrics>div{padding:7px}.compactOwned .collectionMetrics strong{font-size:.95rem}}
+@media(max-width:350px){.compactOwnedCards .ownedCard{grid-template-columns:1fr}.compactOwnedCards .ownedCard img{height:175px}.compactOwned .collectionMetrics{grid-template-columns:1fr}}
