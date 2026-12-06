@@ -8,8 +8,7 @@ const uint=x=>{if(typeof x!=='string'||!/^0x[0-9a-f]{64}$/i.test(x))throw Error(
 const address=x=>{uint(x);if(!/^0x0{24}/i.test(x))throw Error('Invalid address response');return '0x'+x.slice(-40).toLowerCase();};
 const say=s=>$('collectionStatus').textContent=s;
 let mode='wallet', target=null, generation=0, loading=false, requestId=0;
-function provider(){return null;/* Public-address lookup only while site review is open. */}
-function previouslySupportedProvider(){const p=window.ethereum;return p?.providers?.find(x=>x.isMetaMask)||(p?.isMetaMask?p:null);}
+function provider(){const p=window.ethereum;return p?.providers?.find(x=>x.isMetaMask)||(p?.isMetaMask?p:null);}
 function clear(){ $('collectionCards').replaceChildren();for(const id of ['collectionCount','collectionEditions','collectionTotal'])$(id).textContent='—';$('collectionSnapshot').textContent='';}
 function controls(){ $('collectionRefresh').disabled=!target||loading;}
 async function publicCall(url,method,params=[]){const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:++requestId,method,params}),signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('RPC HTTP '+r.status);const x=await r.json();if(x.error||x.result===undefined)throw Error(x.error?.message||'RPC response unavailable');return x.result;}finally{clearTimeout(t);}}
@@ -43,10 +42,10 @@ async function refresh(wallet=target){if(!valid(wallet))return;wallet=wallet.toL
  catch(e){if(current()){clear();say('Unable to verify collection. Refresh to retry. '+(e.message||e));}}finally{if(current()){loading=false;controls();}}}
 async function useWallet(){mode='wallet';const v=++generation;target=null;loading=false;clear();controls();try{const p=provider();if(!p)throw Error('No MetaMask provider found. Enter a public wallet address instead.');const [accounts,chain]=await Promise.all([p.request({method:'eth_accounts'}),p.request({method:'eth_chainId'})]);if(v!==generation)return;if(BigInt(chain)!==CHAIN||!valid(accounts[0]))throw Error('No authorized Sepolia wallet. Enter a public wallet address instead.');$('collectionAddress').value=accounts[0];await refresh(accounts[0]);}catch(e){if(v===generation){$('collectionAddress').value='';say(e.message||String(e));}}}
 $('collectionForm').addEventListener('submit',e=>{e.preventDefault();const a=$('collectionAddress').value.trim();if(!valid(a)){say('Enter a complete 0x public wallet address (42 characters).');return;}mode='manual';refresh(a);});
-$('collectionUseWallet').disabled=true;$('collectionUseWallet').textContent='Wallet access paused';$('collectionUseWallet').addEventListener('click',()=>say('Enter a public wallet address instead.'));$('collectionRefresh').addEventListener('click',()=>mode==='wallet'?useWallet():refresh());
+$('collectionUseWallet').addEventListener('click',useWallet);$('collectionRefresh').addEventListener('click',()=>mode==='wallet'?useWallet():refresh());
 const p=provider();p?.on?.('accountsChanged',()=>{if(mode==='wallet')useWallet();});p?.on?.('chainChanged',()=>{if(mode==='wallet')useWallet();});p?.on?.('disconnect',()=>{if(mode==='wallet'){++generation;target=null;loading=false;clear();$('collectionAddress').value='';controls();say('Wallet disconnected. Enter a public address to view NFTs.');}});
 window.addEventListener('muni:shop-refreshed',()=>{if(mode==='wallet'&&!loading)useWallet();else if(mode==='manual'&&target&&!loading)refresh();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&target&&!loading){if(mode==='wallet')useWallet();else refresh();}});
 setInterval(()=>{if(!document.hidden&&target&&!loading){if(mode==='wallet')useWallet();else refresh();}},60000);
-say('Enter a public wallet address to view NFTs without connecting a wallet.');
+/* Public address lookup is default; user may choose an already connected wallet. */
 })();
