@@ -15,12 +15,12 @@ try{localStorage.setItem(KEY+'.test','1');localStorage.removeItem(KEY+'.test');}
 function savePending(v){if(v)localStorage.setItem(KEY,JSON.stringify(v));else localStorage.removeItem(KEY);pending=v;}
 function render(){
  const good=chain===BigInt(CHAIN)&&!!account,blocked=busy||refreshing||!!pending||!storageOK;
- $('nftConnect').disabled=busy||refreshing;$('nftConnect').textContent=account?'Refresh wallet':'Connect MetaMask';
+ $('nftConnect').disabled=true;$('nftConnect').textContent='Wallet connection paused';
  $('nftSwitch').hidden=!account||good;$('nftSwitch').disabled=busy;
  $('nftRefresh').disabled=!p||busy||refreshing;
  $('nftRevoke').disabled=!good||!ready||blocked||allowance===0n;
  $('nftWallet').textContent=account?(good?'Sepolia · '+account+(ready?' · '+format(balance)+' MUNI · Approval: '+format(allowance)+' MUNI':' · Checking contract…'):'Wrong network · Switch to Sepolia'):'Wallet not connected.';
- buttons.forEach((b,i)=>{const s=$('nftStock'+i);s.textContent=ready?String(stock[i])+' of '+caps[i]+' remaining':'Live inventory — unavailable until verified';b.disabled=!good||!ready||blocked||stock[i]===0n||balance<prices[i]||account===TREASURY;b.textContent=pending?'Transaction pending':!good?'Connect wallet to claim':!ready?'Checking contract':stock[i]===0n?'Sold out':account===TREASURY?'Treasury cannot purchase':balance<prices[i]?'Insufficient MUNI':allowance===prices[i]?'Claim · '+format(prices[i])+' MUNI':'Approve '+format(prices[i])+' MUNI';});
+ buttons.forEach((b,i)=>{const s=$('nftStock'+i);s.textContent=ready?String(stock[i])+' of '+caps[i]+' remaining':'Live inventory — unavailable until verified';b.disabled=true;b.textContent='Purchases paused for review';if(false)b.textContent=pending?'Transaction pending':!good?'Connect wallet to claim':!ready?'Checking contract':stock[i]===0n?'Sold out':account===TREASURY?'Treasury cannot purchase':balance<prices[i]?'Insufficient MUNI':allowance===prices[i]?'Claim · '+format(prices[i])+' MUNI':'Approve '+format(prices[i])+' MUNI';});
  $('nftUnlock').hidden=!pending||!!pending.hash||busy;
  if(pending?.hash){$('nftTx').href=scan+'/tx/'+pending.hash;$('nftTx').hidden=false;}
 }
@@ -46,10 +46,12 @@ async function settle(){loadPending();if(!pending)return false;if(!pending.hash)
  say(BigInt(r.status)===0n?'Transaction reverted. No purchase completed by this transaction.':old.kind==='approve'?'Approval confirmed. Select Claim for the same collectible to purchase.':old.kind==='revoke'?'Approval revoked.':'NFT purchase transaction confirmed on Sepolia. Check your wallet and explorer.');return true;
 }
 async function refresh(){const v=++version;refreshing=true;ready=false;account=null;chain=null;render();try{if(!p)return;const c=await context();if(v!==version)return;account=c.account;chain=c.chain;loadPending();if(!account||chain!==BigInt(CHAIN)){say(account?'Switch MetaMask to Sepolia.':'Connect MetaMask to continue.');return;}const hadPending=!!pending;await settle();if(v!==version)return;const data=await inspect(account);if(v!==version)return;({balance,allowance,stock}=data);ready=true;if(!storageOK)say('Browser storage unavailable or invalid. Transactions disabled for safety.');else if(!hadPending&&!pending)say(account===TREASURY?'Treasury wallet is connected. The treasury cannot purchase NFTs.':'Contract configuration verified. Choose an edition to approve or claim.');}catch(e){if(v===version)say('Unable to verify live state: '+(e.message||e));}finally{if(v===version){refreshing=false;render();if(ready)window.dispatchEvent(new Event('muni:shop-refreshed'));}}}
-function provider(){const e=window.ethereum;return e?.providers?.find(x=>x.isMetaMask)||(e?.isMetaMask?e:null);}
+function provider(){return null;/* Wallet interactions temporarily disabled during security review. */}
+function previouslySupportedProvider(){const e=window.ethereum;return e?.providers?.find(x=>x.isMetaMask)||(e?.isMetaMask?e:null);}
 function attach(q){if(p===q)return;p=q;q.on?.('accountsChanged',refresh);q.on?.('chainChanged',refresh);q.on?.('disconnect',()=>{++version;ready=false;account=null;chain=null;refreshing=false;say('Wallet disconnected.');render();});}
 async function connect(){try{const q=provider();if(!q)throw Error('Open this page in a browser with MetaMask.');attach(q);await request('eth_requestAccounts');await refresh();}catch(e){say(e.message||String(e));}}
-async function send(i,revoke=false){if(busy||refreshing||!ready||!storageOK)return;loadPending();if(pending||!storageOK){render();return;}busy=true;render();let requested=false;try{
+async function send(i,revoke=false){say('Website transactions paused for security review.');return;}
+async function inactiveSend(i,revoke=false){if(busy||refreshing||!ready||!storageOK)return;loadPending();if(pending||!storageOK){render();return;}busy=true;render();let requested=false;try{
  const from=account;const s=await inspect(from);let kind,to,data;
  if(revoke){if(s.allowance===0n)throw Error('No approval to revoke.');kind='revoke';to=MUNI;data='0x095ea7b3'+addr(NFT)+word(0);}
  else {if(from===TREASURY)throw Error('Treasury cannot purchase.');if(s.stock[i]===0n)throw Error('Sold out.');if(s.balance<prices[i])throw Error('Insufficient MUNI.');
@@ -62,9 +64,18 @@ async function send(i,revoke=false){if(busy||refreshing||!ready||!storageOK)retu
  const hash=await request('eth_sendTransaction',[tx]);if(!validHash(hash))throw Error('Unexpected wallet transaction hash');savePending({...pending,hash});render();say('Submitted. Checking Sepolia confirmation…');
  for(let n=0;n<12&&pending;n++){await new Promise(r=>setTimeout(r,4000));if((await context()).chain!==BigInt(CHAIN))break;if(await settle())break;}
  }catch(e){if(requested&&Number(e.code)===4001&&!pending?.hash){savePending(null);say('Transaction rejected in MetaMask.');}else say((requested?'Transaction outcome uncertain; check MetaMask activity before retrying. ':'Not submitted: ')+(e.message||e));}finally{busy=false;render();if(!pending&&account&&chain===BigInt(CHAIN)){const saved=$('nftStatus').textContent;await refresh();if(ready)say(saved);}}}
-$('nftConnect').addEventListener('click',connect);$('nftSwitch').addEventListener('click',async()=>{try{await request('wallet_switchEthereumChain',[{chainId:CHAIN}]);await refresh();}catch(e){say('Enable Sepolia in MetaMask and retry. '+(e.message||e));}});
+$('nftConnect').addEventListener('click',()=>say('Wallet connection paused for security review.'));$('nftSwitch').addEventListener('click',async()=>{try{await request('wallet_switchEthereumChain',[{chainId:CHAIN}]);await refresh();}catch(e){say('Enable Sepolia in MetaMask and retry. '+(e.message||e));}});
 $('nftRefresh').addEventListener('click',refresh);$('nftRevoke').addEventListener('click',()=>send(0,true));buttons.forEach((b,i)=>b.addEventListener('click',()=>send(i)));
 $('nftUnlock').addEventListener('click',()=>{if(!busy&&pending&&!pending.hash&&confirm('Only unlock after checking MetaMask Activity and confirming the prior request was never submitted. Unlock?')){savePending(null);refresh();}});
 window.addEventListener('storage',e=>{if(e.key===KEY){loadPending();render();}});
-render();const q=provider();if(q){attach(q);refresh();}
+render();say('NFT purchases paused while the MetaMask classification is reviewed. Public collection lookup remains available.');
+async function publicInventory(){for(const url of ['https://ethereum-sepolia-rpc.publicnode.com','https://rpc.sepolia.org']){try{
+ const rpc=async(method,params)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:c.signal});if(!r.ok)throw Error('RPC error');const x=await r.json();if(x.error||x.result===undefined)throw Error('RPC response');return x.result;}finally{clearTimeout(t);}};
+ if(BigInt(await rpc('eth_chainId',[]))!==BigInt(CHAIN))continue;const block=await rpc('eth_blockNumber',[]);
+ const read=async d=>uint(await rpc('eth_call',[{to:NFT,data:d},block]));
+ const vals=await Promise.all([0,1,2].map(i=>read('0x7b0e569a'+word(i))));
+ if(vals.some((n,i)=>n>caps[i]))throw Error('Inventory mismatch');
+ vals.forEach((n,i)=>$('nftStock'+i).textContent=n+' of '+caps[i]+' remaining · Sepolia block '+BigInt(block).toLocaleString('en-US'));return;
+ }catch{}}for(let i=0;i<3;i++)$('nftStock'+i).textContent='Public inventory unavailable';}
+publicInventory();
 })();
