@@ -38,3 +38,19 @@ button:disabled{cursor:not-allowed}
 .collectionJump{flex-wrap:wrap}
 @media(max-width:850px){:root{scroll-padding-top:150px}.releaseHighlights{grid-template-columns:repeat(2,minmax(0,1fr))}.siteNavInner{gap:7px 12px}}
 @media(max-width:560px){.releaseHighlights>div,.queueMetrics>div{padding:12px}.queueMetrics{grid-template-columns:1fr}.requestPanel .actions input{flex-basis:100%}.requestTitle{align-items:flex-start}.budgetMeter>div{display:grid}.releaseHighlights strong{font-size:1.2rem}}
+
+/* V2.1 wallet onboarding and accessible primary button contrast */
+a.button.primary, .requestPanel a.button.primary, .requestPanel button.primary{color:#281321;background:#f6aac4;border-color:#f6aac4}
+a.button.primary:hover, .requestPanel a.button.primary:hover, .requestPanel button.primary:hover{color:#281321;background:#ffc1d5}
+.earnSteps{list-style:none;counter-reset:earnstep;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0;margin:20px 0 22px}
+.earnSteps li{counter-increment:earnstep;min-width:0;position:relative;padding:14px;border:1px solid #4b385c;border-radius:12px;background:#181121;display:flex;flex-direction:column;gap:7px}
+.earnSteps li:before{content:counter(earnstep,decimal-leading-zero);font-size:.77rem;color:#ffdb9c;font-weight:800;letter-spacing:.08em}
+.earnSteps strong{font-size:1rem;color:#f7eff8}.earnSteps span{font-size:.86rem;color:#cbbbd4;line-height:1.45}
+.rewardConnectOptions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:18px 0 20px}
+.rewardSetupNote{font-size:.84rem}
+.gameRewardMode{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border:1px solid #59485f;border-radius:10px;background:#211a2b;padding:10px 12px;margin:12px 0 18px;font-size:.85rem;color:#d4c1dc}
+.gameRewardMode .modeDot{width:9px;height:9px;border-radius:50%;background:#d8ad75;flex:none}
+.gameRewardMode strong{color:#ffdb9c}.gameRewardMode a{margin-left:auto}
+.gameRewardMode[data-mode=enabled]{border-color:#406c5f;background:#182b29}.gameRewardMode[data-mode=enabled] .modeDot{background:#9fe5cc}.gameRewardMode[data-mode=enabled] strong{color:#9fe5cc}
+@media(max-width:850px){.earnSteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.earnSteps{grid-template-columns:1fr}.gameRewardMode a{margin-left:0}}
